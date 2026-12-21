@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Value of an environment variable, or the default when it is missing/empty
+def envOr(String name, String fallback) {
+    def v = System.getenv(name)
+    return (v != null && !v.isEmpty()) ? v : fallback
+}
+
+// Build number from GitHub Actions (1 when building on your PC)
+def buildNo = Integer.parseInt(envOr('GITHUB_RUN_NUMBER', '1'))
+
+android {
+    namespace 'com.akari.faceattendance'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.akari.faceattendance'
+        minSdk 26          // Android 8.0+
+        targetSdk 34
+        versionCode buildNo
+        versionName "1.0.${buildNo}"
+    }
+
+    signingConfigs {
+        // The same key is used for every build, so new APKs install over the old one.
+        // To use your own key, add GitHub secrets (see README) – they override this.
+        release {
+            def ksEnv = System.getenv('KEYSTORE_FILE')
+            storeFile = file((ksEnv != null && !ksEnv.isEmpty()) ? ksEnv : 'akari-face.keystore')
+            storePassword = envOr('KEYSTORE_PASSWORD', 'akariface')
+            keyAlias = envOr('KEY_ALIAS', 'akariface')
+            keyPassword = envOr('KEY_PASSWORD', 'akariface')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = signingConfigs.release
+        }
+        debug {
+            signingConfig = signingConfigs.release
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

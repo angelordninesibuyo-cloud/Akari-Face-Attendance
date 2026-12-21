@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/logo_bg"
+                android:gravity="center"
+                android:text="A"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Akari Face Attendance"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="App settings"
+                    android:textColor="@color/muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <TextView style="@style/Label" android:text="Server address (IP:port)" />
+            <EditText
+                android:id="@+id/server"
+                style="@style/Field"
+                android:hint="10.1.2.237:8443"
+                android:inputType="textUri" />
+
+            <TextView style="@style/Label" android:text="Mode" />
+            <RadioGroup
+                android:id="@+id/mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <RadioButton
+                    android:id="@+id/mode_kiosk"
+                    style="@style/Radio"
+                    android:text="Kiosk – face check-in / check-out (tablet sa entrance)" />
+                <RadioButton
+                    android:id="@+id/mode_admin"
+                    style="@style/Radio"
+                    android:text="Dashboard / Admin – login para sa guard, HR o admin" />
+            </RadioGroup>
+
+            <LinearLayout
+                android:id="@+id/kiosk_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="Kiosk key (KIOSK_KEY sa .env)" />
+                <EditText
+                    android:id="@+id/kiosk_key"
+                    style="@style/Field"
+                    android:hint="hal. bc74f9163bc0…"
+                    android:inputType="textNoSuggestions|textVisiblePassword" />
+
+                <TextView style="@style/Label" android:text="Device name (lalabas sa logs)" />
+                <EditText
+                    android:id="@+id/device_name"
+                    style="@style/Field"
+                    android:hint="Lobby-Tablet"
+                    android:inputType="textNoSuggestions" />
+
+                <CheckBox
+                    android:id="@+id/lock_app"
+                    style="@style/Check"
+                    android:text="I-lock ang app (screen pinning) para hindi makalabas ang users" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/autostart"
+                style="@style/Check"
+                android:text="Automatic na buksan ang app pagka-on ng tablet" />
+
+            <Button
+                android:id="@+id/overlay_perm"
+                style="@style/SecondaryButton"
+                android:layout_marginTop="6dp"
+                android:text="Payagan ang auto-start (Display over other apps)" />
+
+            <TextView style="@style/Label" android:text="Settings PIN (4–8 digits)" />
+            <EditText
+                android:id="@+id/pin"
+                style="@style/Field"
+                android:hint="1234"
+                android:inputType="numberPassword"
+                android:maxLength="8" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Para bumalik dito mula sa app: i-tap nang 5 beses ang kaliwang-itaas na sulok ng screen, tapos ilagay ang PIN."
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/save"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/btn_primary"
+                android:text="Save at buksan"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/forget_cert"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="Kalimutan ang certificate" />
+
+                <Button
+                    android:id="@+id/clear_login"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="I-clear ang login / cookies" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/cert_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/muted"
+                android:textIsSelectable="true"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
